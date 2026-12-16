@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#15191c">
+  <title>Physarum · Slime mold in a petri dish</title>
+  <script type="module" crossorigin src="./assets/index-830bCGM6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DxNagxJm.css">
+</head>
+<body>
+  <canvas id="view" aria-label="Slime mold growing in a petri dish"></canvas>
+
+  <header id="title">
+    <h1><i>Physarum polycephalum</i></h1>
+    <p>Slime mold on agar · 90 mm dish</p>
+    <p id="hint">Right-drag to tilt · scroll to zoom · two fingers on touch</p>
+  </header>
+
+  <section id="stats" aria-live="off">
+    <div><span>Dish time</span><b id="clock">0 h 00 m</b></div>
+    <div><span>Biomass</span><b id="biomass">1.0×</b></div>
+    <div><span>Oat flakes</span><b id="flakes"></b></div>
+  </section>
+
+  <aside id="micro">
+    <header>
+      <b>Microscope</b>
+      <span id="micro-mode"></span>
+    </header>
+    <div id="micro-view"></div>
+    <div id="micro-readout">
+      <div id="scale-bar"><i></i><span>1 mm</span></div>
+      <div id="flow" title="Shuttle streaming direction"><span>flow</span><div id="flow-track"><i id="flow-dot"></i></div></div>
+    </div>
+    <p id="micro-caption"></p>
+    <button id="micro-follow" class="text" hidden>Back to auto-follow</button>
+  </aside>
+
+  <nav id="toolbar" aria-label="Dish tools">
+    <div class="group" aria-label="Tool">
+      <button data-tool="pellet" title="Drop an oat flake (F)">
+        <svg viewBox="0 0 24 24"><path d="M5 13c0-4 4-7 8-7s6 3 6 6-3 6-8 6-6-2-6-5Z"/><path d="M9 11.5c2-1 4-1 6 0M9 14.5c2 .8 4 .8 5.5 0"/></svg>
+        <span>Oat flake</span><kbd>F</kbd>
+      </button>
+      <button data-tool="barrier" title="Drag to draw a wall (B)">
+        <svg viewBox="0 0 24 24"><path d="M4 19 19 4"/><path d="M6.5 21.5 21.5 6.5" opacity=".45"/></svg>
+        <span>Barrier</span><kbd>B</kbd>
+      </button>
+      <button data-tool="erase" title="Remove walls and flakes (E)">
+        <svg viewBox="0 0 24 24"><path d="m7 20-4-4L14 5l6 6-9 9ZM10 9l6 6M7 20h13"/></svg>
+        <span>Erase</span><kbd>E</kbd>
+      </button>
+      <button data-tool="lens" title="Point the microscope (M)">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5.5 5.5"/></svg>
+        <span>Microscope</span><kbd>M</kbd>
+      </button>
+    </div>
+    <div class="group" aria-label="Simulation speed">
+      <button data-speed="0" title="Pause (Space)" aria-label="Pause">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+      <button data-speed="1" title="1× (1)">1×</button>
+      <button data-speed="2" title="2× (2)">2×</button>
+      <button data-speed="4" title="4× (3)">4×</button>
+      <button data-speed="8" title="8× (4)">8×</button>
+    </div>
+    <div class="group">
+      <button id="reinoculate" title="Start a fresh plasmodium">Re-inoculate</button>
+      <button id="clear" title="Remove every flake and wall">Clear dish</button>
+    </div>
+  </nav>
+
+</body>
+</html>
