@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#102533" />
     <title>HMS Resolute · Arctic expedition</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-CnLDvU-j.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ClZiWM2r.css">
+    <script type="module" crossorigin src="./assets/index-DdgNSLOc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C5a1SF9N.css">
   </head>
   <body>
     <main id="scene" aria-label="Three-dimensional ship model"></main>
@@ -27,6 +27,7 @@
           <button data-mode="cutaway"><i data-icon="cutaway"></i>Cutaway</button>
           <button data-mode="xray"><i data-icon="xray"></i>X-ray</button>
           <button data-mode="bottle"><i data-icon="bottle"></i>Bottle</button>
+          <button id="tour" title="Start the narrated ship tour"><i data-icon="book"></i>Tour</button>
         </nav>
         <div id="timebox">
           <div id="watch"><time id="clock"></time><small id="watchName"></small></div>
@@ -69,10 +70,24 @@
         </button>
       </section>
       <div id="boardTools" class="plate" hidden>
-        <button id="storm" aria-pressed="false" title="Toggle the miniature storm without changing voyage weather" hidden><i data-icon="storm"></i>Stormy seas</button>
+        <button
+          id="storm"
+          aria-pressed="false"
+          title="Toggle the miniature storm without changing voyage weather"
+          hidden
+        >
+          <i data-icon="storm"></i>Stormy seas
+        </button>
         <button id="board"><i data-icon="eye"></i><span>Walk deck</span></button>
         <button id="aloft" hidden>Crow’s nest</button>
-        <button id="glass" title="Raise or lower the telescope. Drag or use arrow keys to look around." aria-pressed="false" hidden>Glass ×4</button>
+        <button
+          id="glass"
+          title="Raise or lower the telescope. Drag or use arrow keys to look around."
+          aria-pressed="false"
+          hidden
+        >
+          Glass ×4
+        </button>
         <button id="ladder" title="Use ladder (E)" hidden></button>
       </div>
       <div id="sighting" class="plate" hidden></div>
@@ -136,5 +151,31 @@
     <button id="restore" class="plate" hidden aria-label="Show instruments" title="Show instruments (H)">
       <i data-icon="contract"></i>
     </button>
+    <section id="walkthrough" hidden aria-label="Guided tour of HMS Resolute">
+      <div id="tourShade"></div>
+      <div class="tourTop">
+        <label class="plate">
+          <span id="tourCount"></span>
+          <select id="tourStops" aria-label="Choose a tour stop"></select>
+        </label>
+        <button class="plate" id="exitTour">Exit tour <i data-icon="close"></i></button>
+      </div>
+      <div id="tourPointer" aria-hidden="true"><span id="tourLabel"></span></div>
+      <div class="tourFoot">
+        <div aria-live="polite" aria-atomic="true">
+          <small id="tourDeck"></small>
+          <h2 id="tourTitle"></h2>
+          <p id="tourCaption"></p>
+        </div>
+        <div class="tourTransport">
+          <button id="tourPrevious" aria-label="Previous stop"><i data-icon="back"></i></button>
+          <button id="tourPlayback"></button>
+          <button id="tourNext" aria-label="Next stop"><i data-icon="next"></i></button>
+          <progress id="tourProgress" aria-label="Tour progress"></progress>
+          <span id="tourTime"></span>
+          <button id="tourVoice"></button>
+        </div>
+      </div>
+    </section>
   </body>
 </html>
