@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#102533" />
+    <title>HMS Resolute · Arctic expedition</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/resolute-Djd9yklB.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/fleet-B4LNh_SO.js">
+    <link rel="modulepreload" crossorigin href="./assets/deck-grid-BHiR_ExK.js">
+    <link rel="stylesheet" crossorigin href="./assets/fleet-CoASRa6U.css">
+    <link rel="stylesheet" crossorigin href="./assets/resolute-CkMyxVGn.css">
+  </head>
+  <body>
+    <main id="scene" aria-label="Three-dimensional ship model"></main>
+    <div id="optics" hidden></div>
+    <div id="loader"><span class="rose"></span><span>HMS Resolute</span><small>Charting Baffin Bay</small></div>
+    <div id="hud">
+      <header>
+        <div id="identity">
+          <span class="rose"></span>
+          <div>
+            <h1><button class="fleet" title="Switch ships" aria-haspopup="dialog" data-ship="resolute">HMS Resolute</button></h1>
+            <small><span id="region">Baffin Bay</span> &nbsp; · &nbsp; <span id="date"></span></small>
+          </div>
+        </div>
+        <nav id="modes" class="plate" aria-label="View mode">
+          <button data-mode="exterior" aria-pressed="true"><i data-icon="barque"></i>Exterior</button>
+          <button data-mode="cutaway"><i data-icon="cutaway"></i>Cutaway</button>
+          <button data-mode="xray"><i data-icon="xray"></i>X-ray</button>
+          <button data-mode="bottle"><i data-icon="bottle"></i>Bottle</button>
+          <button id="tour" title="Start the narrated ship tour"><i data-icon="book"></i>Tour</button>
+        </nav>
+        <div id="timebox">
+          <div id="watch"><time id="clock"></time><small id="watchName"></small></div>
+          <div class="plate" id="timeControls">
+            <button id="pause" title="Pause or resume (Space)" aria-label="Pause">
+              <i data-icon="pause"></i>
+            </button>
+            <button id="rate" title="Change simulation speed" aria-label="Simulation speed">1×</button>
+            <div id="rates" class="plate" hidden>
+              <button data-rate="1">1×</button><button data-rate="10">10×</button
+              ><button data-rate="60">60×</button><button data-rate="600">600×</button>
+              <button data-rate="3600">3600×</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav id="decks" class="plate" aria-label="Deck level">
+        <button data-level="all" aria-pressed="true"><i data-icon="ship"></i><span>All decks</span></button>
+      </nav>
+      <div id="sceneTools" class="plate">
+        <button id="zoomIn" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+        <button id="zoomOut" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+        <button id="reset" title="Reset camera (R)" aria-label="Reset camera"><i data-icon="reset"></i></button>
+        <button id="labels" title="Show points of interest (L)" aria-label="Labels">
+          <i data-icon="tag"></i>
+        </button>
+        <button id="expand" title="Hide instruments (H)" aria-label="Hide instruments">
+          <i data-icon="expand"></i>
+        </button>
+      </div>
+      <div id="annotation"></div>
+      <section id="sectionTools" class="plate" hidden>
+        <label for="slice">Section</label
+        ><input id="slice" type="range" min="-3.6" max="4.3" step=".05" value="1.1" aria-label="Cutaway depth" />
+        <button id="flip" title="Inspect opposite side" aria-label="Inspect opposite side">
+          <i data-icon="flip"></i>
+        </button>
+      </section>
+      <div id="boardTools" class="plate" hidden>
+        <button
+          id="storm"
+          aria-pressed="false"
+          title="Toggle the miniature storm without changing voyage weather"
+          hidden
+        >
+          <i data-icon="storm"></i>Stormy seas
+        </button>
+        <button id="board"><i data-icon="eye"></i><span>Walk deck</span></button>
+        <button id="aloft" hidden>Crow’s nest</button>
+        <button
+          id="glass"
+          title="Raise or lower the telescope. Drag or use arrow keys to look around."
+          aria-pressed="false"
+          hidden
+        >
+          Glass ×4
+        </button>
+        <button id="ladder" title="Use ladder (E)" hidden></button>
+      </div>
+      <div id="sighting" class="plate" hidden></div>
+      <div id="walkKeys" hidden>
+        <button data-move="KeyA">←</button><button data-move="KeyW">↑</button><button data-move="KeyS">↓</button
+        ><button data-move="KeyD">→</button>
+      </div>
+      <div id="message" aria-live="polite" hidden></div>
+      <div id="order" class="plate" hidden>
+        <div><strong id="orderTitle"></strong><span id="orderDetail"></span></div>
+        <button id="dismiss">Stand down</button><progress max="1" id="progress"></progress>
+      </div>
+      <div id="utilities" class="plate">
+        <button id="guide" aria-label="Guide and historical notes" title="Guide and historical notes (?)">
+          <i data-icon="help"></i>
+        </button>
+        <button id="sound" title="Enable sound" aria-label="Enable sound"><i data-icon="mute"></i></button>
+      </div>
+      <aside id="drawer" class="plate" hidden>
+        <div id="drawerHead">
+          <div>
+            <small id="kicker"></small>
+            <h2 id="panelTitle"></h2>
+          </div>
+          <button id="close" aria-label="Close panel"><i data-icon="close"></i></button>
+        </div>
+        <div id="panel"></div>
+      </aside>
+      <footer>
+        <section id="instruments" aria-label="Sailing instruments">
+          <span id="dial"></span>
+          <div>
+            <small>Speed</small><b><span id="speed"></span> <em>kn</em></b>
+          </div>
+          <div>
+            <small>Wind <span id="direction"></span></small><b><span id="wind"></span> <em>kn</em></b>
+          </div>
+        </section>
+        <nav id="commands" aria-label="Captain’s orders">
+          <button id="sails">
+            <i data-icon="sails"></i><span>Set sails<small id="rigState"></small></span>
+          </button>
+          <button id="ready">
+            <i data-icon="bell"></i><span>Ready guns<small id="readiness">At rest</small></span>
+          </button>
+          <button id="fire" disabled>
+            <i data-icon="burst"></i><span>Fire<small>Salute</small></span>
+          </button>
+          <button id="muster">
+            <i data-icon="flag"></i><span>Muster<small id="musterState">All hands</small></span>
+          </button>
+        </nav>
+        <nav id="records" aria-label="Ship records">
+          <button id="crew">
+            <i data-icon="crew"></i><span>Crew <b id="count"></b></span>
+          </button>
+          <button id="log"><i data-icon="book"></i><span>Ship’s log</span></button>
+        </nav>
+      </footer>
+    </div>
+    <button id="restore" class="plate" hidden aria-label="Show instruments" title="Show instruments (H)">
+      <i data-icon="contract"></i>
+    </button>
+    <section id="walkthrough" hidden aria-label="Guided tour of HMS Resolute">
+      <div class="tourTop">
+        <label class="plate">
+          <span id="tourCount"></span>
+          <select id="tourStops" aria-label="Choose a tour stop"></select>
+        </label>
+        <button class="plate" id="exitTour">Exit tour <i data-icon="close"></i></button>
+      </div>
+      <div id="tourPointer" aria-hidden="true"><span id="tourLabel"></span></div>
+      <div class="tourFoot">
+        <div aria-live="polite" aria-atomic="true">
+          <small id="tourDeck"></small>
+          <h2 id="tourTitle"></h2>
+          <p id="tourCaption"></p>
+        </div>
+        <div class="tourTransport">
+          <button id="tourPrevious" aria-label="Previous stop"><i data-icon="back"></i></button>
+          <button id="tourPlayback"></button>
+          <button id="tourNext" aria-label="Next stop"><i data-icon="next"></i></button>
+          <progress id="tourProgress" aria-label="Tour progress"></progress>
+          <span id="tourTime"></span>
+          <button id="tourVoice"></button>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
