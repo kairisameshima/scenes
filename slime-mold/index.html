@@ -5,17 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#15191c">
   <title>Physarum · Slime mold in a petri dish</title>
-  <script type="module" crossorigin src="./assets/index-830bCGM6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DxNagxJm.css">
+  <script type="module" crossorigin src="./assets/index-C7YYJAm8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BRaRO8uf.css">
 </head>
 <body>
   <canvas id="view" aria-label="Slime mold growing in a petri dish"></canvas>
 
   <header id="title">
     <h1><i>Physarum polycephalum</i></h1>
-    <p>Slime mold on agar · 90 mm dish</p>
+    <p id="subtitle"></p>
+    <div id="environment" role="group" aria-label="Environment">
+      <button data-environment="dish">Petri dish</button>
+      <button data-environment="manhattan">Manhattan</button>
+    </div>
     <p id="hint">Right-drag to tilt · scroll to zoom · two fingers on touch</p>
   </header>
+
+  <div id="places" hidden aria-hidden="true"></div>
 
   <section id="stats" aria-live="off">
     <div><span>Dish time</span><b id="clock">0 h 00 m</b></div>
