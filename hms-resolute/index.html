@@ -6,7 +6,9 @@
     <meta name="theme-color" content="#102533" />
     <title>HMS Resolute · Arctic expedition</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-BWw4VdQL.js"></script>
+    <script type="module" crossorigin src="./assets/index-D1mTItqa.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/deck-grid-C4cBmKXr.js">
+    <link rel="stylesheet" crossorigin href="./assets/deck-grid-D0eIuv69.css">
     <link rel="stylesheet" crossorigin href="./assets/index-CkMyxVGn.css">
   </head>
   <body>
@@ -18,7 +20,7 @@
         <div id="identity">
           <span class="rose"></span>
           <div>
-            <h1>HMS Resolute</h1>
+            <h1><button class="fleet" title="Switch ships" aria-haspopup="dialog" data-ship="resolute">HMS Resolute</button></h1>
             <small><span id="region">Baffin Bay</span> &nbsp; · &nbsp; <span id="date"></span></small>
           </div>
         </div>
@@ -46,9 +48,6 @@
       </header>
       <nav id="decks" class="plate" aria-label="Deck level">
         <button data-level="all" aria-pressed="true"><i data-icon="ship"></i><span>All decks</span></button>
-        <button data-level="upper"><i data-icon="upper"></i><span>Upper</span></button>
-        <button data-level="lower"><i data-icon="lower"></i><span>Lower</span></button>
-        <button data-level="hold"><i data-icon="hold"></i><span>Hold</span></button>
       </nav>
       <div id="sceneTools" class="plate">
         <button id="zoomIn" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>

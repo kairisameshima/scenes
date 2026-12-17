@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>HMS Victory · Trafalgar, 1805</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/victory-DBUFmRwu.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/deck-grid-C4cBmKXr.js">
+    <link rel="stylesheet" crossorigin href="./assets/deck-grid-D0eIuv69.css">
+    <link rel="stylesheet" crossorigin href="./assets/victory-C9H1_NxR.css">
+  </head>
+  <body>
+    <main id="scene" aria-label="Interactive model of HMS Victory"></main>
+    <header>
+      <div class="identity">
+        <h1><button class="fleet" title="Switch ships" aria-haspopup="dialog" data-ship="victory">HMS Victory</button></h1>
+        <small>Trafalgar &nbsp;·&nbsp; 21 October 1805</small>
+      </div>
+      <nav class="plate" id="views" aria-label="Ship view">
+        <button data-view="sea" aria-pressed="true">Under sail</button><button data-view="cut">Cutaway</button
+        ><button data-view="xray">X-ray</button><button data-view="deck">Decks</button>
+      </nav>
+      <div class="plate">
+        <button id="sound" aria-pressed="false">Sound</button
+        ><button id="pause" aria-label="Pause simulation">Ⅱ</button><button id="rate">1×</button
+        ><button id="reset" title="Reset camera" aria-label="Reset camera">↺</button>
+      </div>
+    </header>
+    <div id="slice" class="plate" hidden>
+      <label for="depth">Section</label
+      ><input id="depth" type="range" min="-7.5" max="7.5" step="0.05" value="0.7" />
+    </div>
+    <nav id="decks" class="plate" aria-label="Choose deck" hidden></nav>
+    <aside class="plate" id="notes" hidden>
+      <small id="tier"></small>
+      <h2 id="name"></h2>
+      <p id="description"></p>
+    </aside>
+    <div id="orders">
+      <div id="status" class="plate"><span id="action"></span><button id="dismiss" hidden>Stand down</button></div>
+    </div>
+    <footer>
+      <div class="instruments">
+        <div><small>Speed</small><span id="speed"></span></div>
+        <div><small>Canvas</small><span id="spread"></span></div>
+      </div>
+      <div class="controls">
+        <select id="sails" aria-label="Set sails">
+          <option value="" disabled selected>Set sails</option>
+          <option value="1">Full sail</option>
+          <option value="0.72">Working sail</option>
+          <option value="0.35">Reef topsails</option>
+          <option value="0">Furl sails</option></select
+        ><button id="guns">Beat to quarters</button><button id="port" disabled>Fire port</button
+        ><button id="starboard" disabled>Fire starboard</button><button id="muster">Muster</button>
+      </div>
+      <div class="instruments">
+        <div><small>Company</small>821</div>
+        <div><small>Guns</small>104</div>
+      </div>
+    </footer>
+    <div id="loader">HMS Victory<small>Preparing the fleet</small></div>
+  </body>
+</html>
