@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#15191c">
   <title>Physarum · Slime mold in a petri dish</title>
-  <script type="module" crossorigin src="./assets/index-DD-zhHbT.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BQ-P5e4z.css">
+  <script type="module" crossorigin src="./assets/index-BaHpHZkp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-1iqyXe1x.css">
 </head>
 <body>
   <canvas id="view" aria-label="Slime mold growing in a petri dish"></canvas>
@@ -36,6 +36,16 @@
       <label>Lighting <select id="lighting">
         <option value="daylight">Daylight</option><option value="blacklight">Blacklight</option>
       </select></label>
+      <div class="light-slider">
+        <label for="brightness">Blacklight brightness</label>
+        <output id="brightness-value" for="brightness"></output>
+        <input id="brightness" type="range" min="0" max="300" value="100">
+      </div>
+      <div class="light-slider">
+        <label for="glow">Glow</label>
+        <output id="glow-value" for="glow"></output>
+        <input id="glow" type="range" min="0" max="300" value="100">
+      </div>
     </div>
     <p id="hint">Right-drag to tilt · scroll to zoom · two fingers on touch</p>
   </header>
