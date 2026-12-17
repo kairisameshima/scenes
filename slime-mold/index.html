@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#15191c">
   <title>Physarum · Slime mold in a petri dish</title>
-  <script type="module" crossorigin src="./assets/index-BvzfKwfA.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BYWZ5Lu8.css">
+  <script type="module" crossorigin src="./assets/index-iLkDaxHD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-m-oycsXq.css">
 </head>
 <body>
   <canvas id="view" aria-label="Slime mold growing in a petri dish"></canvas>
@@ -19,6 +19,8 @@
     <div id="environment" role="group" aria-label="Environment">
       <button data-environment="dish">Petri dish</button>
       <button data-environment="manhattan">Manhattan</button>
+      <button data-environment="london">London</button>
+      <button data-environment="paris">Paris</button>
     </div>
     <button id="appearance-button" popovertarget="appearance">Colors &amp; light</button>
     <div id="appearance" popover>
@@ -35,6 +37,7 @@
   </header>
 
   <div id="places" hidden aria-hidden="true"></div>
+  <a id="map-credit" hidden href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
 
   <section id="stats" aria-live="off">
     <div><span>Dish time</span><b id="clock">0 h 00 m</b></div>
