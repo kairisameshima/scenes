@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#15191c">
   <title>Physarum · Slime mold in a petri dish</title>
-  <script type="module" crossorigin src="./assets/index-CAxvO89y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Ca3Q9X7v.css">
+  <script type="module" crossorigin src="./assets/index-BvzfKwfA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BYWZ5Lu8.css">
 </head>
 <body>
   <canvas id="view" aria-label="Slime mold growing in a petri dish"></canvas>
@@ -19,6 +19,17 @@
     <div id="environment" role="group" aria-label="Environment">
       <button data-environment="dish">Petri dish</button>
       <button data-environment="manhattan">Manhattan</button>
+    </div>
+    <button id="appearance-button" popovertarget="appearance">Colors &amp; light</button>
+    <div id="appearance" popover>
+      <label>Slime <select id="slime-color">
+        <option value="#d9a41e">Golden</option><option value="#46ef99">Mint</option>
+        <option value="#29cfff">Cyan</option><option value="#ff4185">Coral</option>
+        <option value="#a677ff">Violet</option><option value="#fff7de">Ivory</option>
+      </select></label>
+      <label>Lighting <select id="lighting">
+        <option value="daylight">Daylight</option><option value="blacklight">Blacklight</option>
+      </select></label>
     </div>
     <p id="hint">Right-drag to tilt · scroll to zoom · two fingers on touch</p>
   </header>
