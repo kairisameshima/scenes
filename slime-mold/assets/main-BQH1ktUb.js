@@ -1,4 +1,4 @@
-import{A as e,B as t,D as n,E as r,F as i,G as a,I as o,L as s,M as c,N as l,O as ee,P as u,S as te,T as d,W as ne,Z as f,_t as re,a as ie,at as ae,c as oe,ct as se,d as ce,dt as p,f as le,gt as ue,ht as de,i as fe,it as pe,j as me,k as he,nt as ge,o as _e,p as ve,s as ye,t as be,tt as xe,ut as Se,v as Ce,vt as we,w as Te,x as Ee}from"./scene-BdLNEEcE.js";import{c as De,d as m,h as Oe,i as ke,n as Ae,r as h,t as je,u as g}from"./controls-BRimt6rp.js";var _=512,v=40,Me=.4,Ne=1/m,Pe=.35,Fe=.3,y=.004,Ie=.06/m,b=`
+import{A as e,B as t,D as n,E as r,F as i,G as a,I as o,L as s,M as c,N as l,O as ee,P as u,S as te,T as d,W as ne,Z as f,_t as re,a as ie,at as ae,c as oe,ct as se,d as ce,dt as p,f as le,gt as ue,ht as de,i as fe,it as pe,j as me,k as he,nt as ge,o as _e,p as ve,s as ye,t as be,tt as xe,ut as Se,v as Ce,vt as we,w as Te,x as Ee}from"./scene-DcZLeySE.js";import{c as De,d as m,h as Oe,i as ke,n as Ae,r as h,t as je,u as g}from"./controls-BRimt6rp.js";var _=512,v=40,Me=.4,Ne=1/m,Pe=.35,Fe=.3,y=.004,Ie=.06/m,b=`
 uniform sampler2D localField;
 uniform vec2 focus;
 uniform float span;
