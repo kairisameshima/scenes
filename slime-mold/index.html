@@ -4,52 +4,81 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#15191c">
-  <title>Physarum · Slime mold in a petri dish</title>
-  <script type="module" crossorigin src="./assets/index-BP0uytFe.js"></script>
+  <title>Physarum · Slime mold simulator</title>
+  <script type="module" crossorigin src="./assets/index-C8rd5QtL.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/controls-BRimt6rp.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DBUDdSyJ.css">
 </head>
 <body>
   <canvas id="view" aria-label="Slime mold growing in a petri dish"></canvas>
 
-  <button id="toggle-ui" aria-controls="ui" aria-expanded="true">Hide UI</button>
+  <div id="loading" role="status">Loading scene…</div>
+  <button id="toggle-ui" class="panel" aria-controls="ui" aria-expanded="true" title="Hide controls (H)" aria-label="Hide controls">
+    <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+  </button>
   <div id="ui">
-  <header id="title">
-    <h1><i>Physarum polycephalum</i></h1>
-    <p id="subtitle"></p>
-    <div id="environment" role="group" aria-label="Environment">
-      <button data-environment="dish">Petri dish</button>
-      <button data-environment="manhattan">Manhattan</button>
-      <button data-environment="london">London</button>
-      <button data-environment="paris">Paris</button>
-      <button data-environment="boston">Boston</button>
-      <button data-environment="tokyo">Tokyo</button>
-      <button data-environment="san francisco" aria-label="San Francisco"><span>San Francisco</span><abbr>SF</abbr></button>
-      <button data-environment="chicago">Chicago</button>
+  <header id="title" class="panel">
+    <h1 title="Physarum polycephalum">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27c7-1 10-6 12-12S23 6 28 5M10 25l3-8-3-8m5 9 7-4 5 2M19 10l-1-6M9 25l10-1 6-4M12 15l-7-2"/><circle cx="18" cy="4" r="2"/><circle cx="28" cy="5" r="2"/><circle cx="27" cy="16" r="1.5"/><circle cx="10" cy="9" r="1.5"/><circle cx="5" cy="13" r="1.5"/><circle cx="25" cy="20" r="1.5"/></svg>
+      <i>Physarum</i>
+    </h1>
+    <button id="scene-button" popovertarget="scenes" title="Choose scene">
+      <span id="scene-name"></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </header>
+  <div id="scenes" popover aria-label="Choose scene">
+    <button data-environment="dish">Petri dish <small id="diameter"></small></button>
+    <div class="catalog">
+      <section>
+        <h2><svg viewBox="0 0 24 24"><path d="M3 21V8h7v13m0-9h5V3h6v18M2 21h20M6 12v1m0 3v1m12-10v1m0 3v1"/></svg>City maps</h2>
+        <button data-environment="manhattan">Manhattan</button>
+        <button data-environment="london">London</button>
+        <button data-environment="paris">Paris</button>
+        <button data-environment="boston">Boston</button>
+        <button data-environment="tokyo">Tokyo</button>
+        <button data-environment="san francisco">San Francisco</button>
+        <button data-environment="chicago">Chicago</button>
+      </section>
+      <section>
+        <h2><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>3D surfaces</h2>
+        <button data-surface="sphere">Sphere</button>
+        <button data-surface="skull">Human skull</button>
+        <button data-surface="skeleton">Human skeleton</button>
+        <button data-surface="liberty">Statue of Liberty</button>
+        <button data-surface="tree">Tree</button>
+        <button data-surface="mountain">Mountains</button>
+        <button data-surface="temple">Ziggurat</button>
+        <button data-surface="knot">Trefoil knot</button>
+        <button data-surface="shell">Spiral shell</button>
+        <button data-surface="moon">Moon</button>
+      </section>
     </div>
-    <button id="appearance-button" popovertarget="appearance">Colors &amp; light</button>
-    <select id="surface" aria-label="3D surface">
-      <option value="" disabled selected>3D surfaces</option>
-      <option value="sphere">Sphere</option>
-      <option value="skull">Human skull</option>
-      <option value="skeleton">Human skeleton</option>
-      <option value="liberty">Statue of Liberty</option>
-      <option value="tree">Tree</option>
-      <option value="mountain">Mountains</option>
-      <option value="temple">Ziggurat</option>
-      <option value="knot">Trefoil knot</option>
-      <option value="shell">Spiral shell</option>
-      <option value="moon">Moon</option>
-    </select>
-    <div id="appearance" popover>
-      <label>Slime <select id="slime-color">
-        <option value="#d9a41e">Golden</option><option value="#46ef99">Mint</option>
-        <option value="#29cfff">Cyan</option><option value="#ff4185">Coral</option>
-        <option value="#a677ff">Violet</option><option value="#fff7de">Ivory</option>
-      </select></label>
-      <label>Lighting <select id="lighting">
-        <option value="daylight">Daylight</option><option value="blacklight">Blacklight</option>
-      </select></label>
+  </div>
+  <button id="appearance-button" class="panel" popovertarget="appearance" aria-label="Colors and light" title="Colors and light">
+    <i></i><span>Colors &amp; light</span>
+    <svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+  </button>
+  <div id="appearance" popover aria-label="Colors and light">
+      <fieldset>
+        <legend>Slime color</legend>
+        <div id="slime-color">
+          <input type="radio" name="pigment" value="#d9a41e" aria-label="Golden" title="Golden" checked>
+          <input type="radio" name="pigment" value="#46ef99" aria-label="Mint" title="Mint">
+          <input type="radio" name="pigment" value="#29cfff" aria-label="Cyan" title="Cyan">
+          <input type="radio" name="pigment" value="#ff4185" aria-label="Coral" title="Coral">
+          <input type="radio" name="pigment" value="#a677ff" aria-label="Violet" title="Violet">
+          <input type="radio" name="pigment" value="#fff7de" aria-label="Ivory" title="Ivory">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Lighting</legend>
+        <div id="lighting">
+          <label><input type="radio" name="light" value="daylight" checked><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1m0-14-1 1M6 18l-1 1"/></svg>Daylight</label>
+          <label><input type="radio" name="light" value="blacklight"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11ZM17 2v6m-3-3h6"/></svg>Blacklight</label>
+        </div>
+      </fieldset>
       <div class="light-slider">
-        <label for="brightness">Blacklight brightness</label>
+        <label for="brightness">Brightness</label>
         <output id="brightness-value" for="brightness"></output>
         <input id="brightness" type="range" min="0" max="300" value="100">
       </div>
@@ -59,8 +88,7 @@
         <input id="glow" type="range" min="0" max="300" value="100">
       </div>
     </div>
-    <p id="hint">Right-drag to tilt · scroll to zoom · two fingers on touch</p>
-  </header>
+  <p id="hint"></p>
 
   <div id="places" hidden aria-hidden="true"></div>
   <a id="map-credit" hidden href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
@@ -76,8 +104,8 @@
     <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>
   </div>
 
-  <section id="stats" aria-live="off">
-    <div><span>Dish time</span><b id="clock">0 h 00 m</b></div>
+  <section id="stats" class="panel" aria-label="Simulation statistics">
+    <div><span>Elapsed</span><b id="clock">0 h 00 m</b></div>
     <div><span>Biomass</span><b id="biomass">1.0×</b></div>
     <div><span>Oat flakes</span><b id="flakes"></b></div>
   </section>
@@ -86,6 +114,7 @@
     <header>
       <b>Microscope</b>
       <span id="micro-mode"></span>
+      <button id="micro-close" title="Close microscope" aria-label="Close microscope"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </header>
     <div id="micro-view"></div>
     <div id="micro-readout">
@@ -96,8 +125,8 @@
     <button id="micro-follow" class="text" hidden>Back to auto-follow</button>
   </aside>
 
-  <nav id="toolbar" aria-label="Dish tools">
-    <div class="group" aria-label="Tool">
+  <nav id="toolbar" class="panel" aria-label="Simulation controls">
+    <div class="group" role="group" aria-label="Tool">
       <button data-tool="pellet" title="Drop an oat flake (F)">
         <svg viewBox="0 0 24 24"><path d="M5 13c0-4 4-7 8-7s6 3 6 6-3 6-8 6-6-2-6-5Z"/><path d="M9 11.5c2-1 4-1 6 0M9 14.5c2 .8 4 .8 5.5 0"/></svg>
         <span>Oat flake</span><kbd>F</kbd>
@@ -115,18 +144,21 @@
         <span>Microscope</span><kbd>M</kbd>
       </button>
     </div>
-    <div class="group" aria-label="Simulation speed">
-      <button data-speed="0" title="Pause (Space)" aria-label="Pause">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+    <div class="group" role="group" aria-label="Simulation speed">
+      <button id="pause" title="Pause (Space)" aria-label="Pause">
+        <svg viewBox="0 0 24 24"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="m6 4 13 8-13 8Z"/></svg>
       </button>
       <button data-speed="1" title="1× (1)">1×</button>
       <button data-speed="2" title="2× (2)">2×</button>
       <button data-speed="4" title="4× (3)">4×</button>
       <button data-speed="8" title="8× (4)">8×</button>
     </div>
-    <div class="group">
-      <button id="reinoculate" title="Start a fresh plasmodium">Re-inoculate</button>
-      <button id="clear" title="Remove every flake and wall">Clear dish</button>
+    <button id="reset-button" popovertarget="reset" aria-label="Reset options" title="Reset options">
+      <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>Reset</span>
+    </button>
+    <div id="reset" popover aria-label="Reset options">
+      <button id="reinoculate" popovertarget="reset" popovertargetaction="hide">Restart growth<small>Start over with the current layout</small></button>
+      <button id="clear" popovertarget="reset" popovertargetaction="hide">Clear layout<small>Remove oats and barriers, keep growth</small></button>
     </div>
   </nav>
   </div>
