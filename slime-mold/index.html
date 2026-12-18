@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#15191c">
   <title>Physarum · Slime mold in a petri dish</title>
-  <script type="module" crossorigin src="./assets/index-BaHpHZkp.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-1iqyXe1x.css">
+  <script type="module" crossorigin src="./assets/index-BxJJMDZB.js"></script>
 </head>
 <body>
   <canvas id="view" aria-label="Slime mold growing in a petri dish"></canvas>
@@ -27,6 +26,14 @@
       <button data-environment="chicago">Chicago</button>
     </div>
     <button id="appearance-button" popovertarget="appearance">Colors &amp; light</button>
+    <select id="surface" aria-label="3D surface">
+      <option value="" disabled selected>3D surfaces</option>
+      <option value="sphere">Sphere</option>
+      <option value="skull">Human skull</option>
+      <option value="tree">Tree</option>
+      <option value="mountain">Mountains</option>
+      <option value="temple">Ziggurat</option>
+    </select>
     <div id="appearance" popover>
       <label>Slime <select id="slime-color">
         <option value="#d9a41e">Golden</option><option value="#46ef99">Mint</option>
@@ -52,6 +59,10 @@
 
   <div id="places" hidden aria-hidden="true"></div>
   <a id="map-credit" hidden href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+  <div id="skull-credit" hidden>
+    <a href="https://commons.wikimedia.org/wiki/File:BodyParts3D_Skull.stl" target="_blank" rel="noopener">BodyParts3D</a> © The Database Center for Life Science · adapted mesh ·
+    <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>
+  </div>
 
   <section id="stats" aria-live="off">
     <div><span>Dish time</span><b id="clock">0 h 00 m</b></div>
