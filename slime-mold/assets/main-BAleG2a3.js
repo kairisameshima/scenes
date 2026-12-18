@@ -1,4 +1,4 @@
-import{A as e,Ct as t,D as n,E as r,F as i,H as a,I as o,L as s,M as c,N as l,O as ee,P as u,Q as te,R as d,S as ne,St as re,T as ie,Tt as f,U as ae,V as oe,W as se,Z as ce,_t as le,a as ue,c as de,ct as fe,d as pe,dt as me,f as he,ft as ge,ht as _e,i as ve,it as p,j as ye,k as be,lt as xe,o as Se,p as Ce,q as we,s as Te,t as Ee,v as De,vt as m,w as Oe,wt as ke,x as Ae,z as je}from"./scene-BzywEAqw.js";var Me=512,h=40,Ne=.4,Pe=1/s,Fe=.35,Ie=.3,g=.004,Le=.06/s,_=`
+import{A as e,Ct as t,D as n,E as r,F as i,H as a,I as o,L as s,M as c,N as l,O as ee,P as u,Q as te,R as d,S as ne,St as re,T as ie,Tt as f,U as ae,V as oe,W as se,Z as ce,_t as le,a as ue,c as de,ct as fe,d as pe,dt as me,f as he,ft as ge,ht as _e,i as ve,it as p,j as ye,k as be,lt as xe,o as Se,p as Ce,q as we,s as Te,t as Ee,v as De,vt as m,w as Oe,wt as ke,x as Ae,z as je}from"./scene-C7w7ELra.js";var Me=512,h=40,Ne=.4,Pe=1/s,Fe=.35,Ie=.3,g=.004,Le=.06/s,_=`
 uniform sampler2D localField;
 uniform vec2 focus;
 uniform float span;
