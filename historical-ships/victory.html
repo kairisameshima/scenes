@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>HMS Victory · Trafalgar, 1805</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/victory-CW_VPyNS.js"></script>
+    <script type="module" crossorigin src="./assets/victory-B_7mgBgR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/fleet-B-PdqttD.js">
-    <link rel="modulepreload" crossorigin href="./assets/deck-grid-guYVmCx_.js">
-    <link rel="modulepreload" crossorigin href="./assets/scene-BnwJOKqs.js">
+    <link rel="modulepreload" crossorigin href="./assets/sailing-dial-Dga10LPG.js">
+    <link rel="modulepreload" crossorigin href="./assets/gun-tools-z8dGEcxS.js">
     <link rel="stylesheet" crossorigin href="./assets/fleet-C_aiERRF.css">
-    <link rel="stylesheet" crossorigin href="./assets/scene-C9H1_NxR.css">
+    <link rel="stylesheet" crossorigin href="./assets/sailing-dial-CuCR-4en.css">
+    <link rel="stylesheet" crossorigin href="./assets/gun-tools-gJJGSRiz.css">
   </head>
   <body>
     <main id="scene" aria-label="Interactive model of HMS Victory"></main>
@@ -22,6 +23,8 @@
       <nav class="plate" id="views" aria-label="Ship view">
         <button data-view="sea" aria-pressed="true">Under sail</button><button data-view="cut">Cutaway</button
         ><button data-view="xray">X-ray</button><button data-view="deck">Decks</button>
+        <button id="watch" aria-expanded="false" aria-controls="shipBook">Watch<span id="watchClock"></span></button>
+        <button id="tour" title="Begin the narrated walking tour">Tour</button>
       </nav>
       <div class="plate">
         <button id="sound" aria-pressed="false">Sound</button

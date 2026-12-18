@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>HMS Warrior · Channel Squadron, 1861</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/warrior-CoDHb7A3.js"></script>
+    <script type="module" crossorigin src="./assets/warrior-BlFo7btE.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/fleet-B-PdqttD.js">
-    <link rel="modulepreload" crossorigin href="./assets/deck-grid-guYVmCx_.js">
-    <link rel="modulepreload" crossorigin href="./assets/scene-BnwJOKqs.js">
+    <link rel="modulepreload" crossorigin href="./assets/sailing-dial-Dga10LPG.js">
+    <link rel="modulepreload" crossorigin href="./assets/gun-tools-z8dGEcxS.js">
     <link rel="stylesheet" crossorigin href="./assets/fleet-C_aiERRF.css">
-    <link rel="stylesheet" crossorigin href="./assets/scene-C9H1_NxR.css">
-    <link rel="stylesheet" crossorigin href="./assets/warrior-BBsyKZVg.css">
+    <link rel="stylesheet" crossorigin href="./assets/sailing-dial-CuCR-4en.css">
+    <link rel="stylesheet" crossorigin href="./assets/gun-tools-gJJGSRiz.css">
+    <link rel="stylesheet" crossorigin href="./assets/warrior-DA0CaPvy.css">
   </head>
   <body>
     <main id="scene" aria-label="Interactive model of HMS Warrior"></main>
@@ -29,6 +30,8 @@
         <button data-view="cut">Cutaway</button>
         <button data-view="xray">X-ray</button>
         <button data-view="deck">Decks</button>
+        <button id="watch" aria-expanded="false" aria-controls="shipBook">Watch<span id="watchClock"></span></button>
+        <button id="tour" title="Begin the narrated walking tour">Tour</button>
       </nav>
       <div class="plate">
         <button id="sound" aria-pressed="false">Sound</button>
@@ -57,10 +60,13 @@
           <option value="sail">Sail only</option>
           <option value="standby">Raise steam · Stop</option>
           <option value="half">Half ahead</option>
+          <option value="cruise">Cruising</option>
           <option value="full">Full ahead</option>
         </select>
         <span id="plant-state" role="status"></span>
-        <div id="dials"><span id="pressure"></span><span id="shaft"></span><span id="coal"></span></div>
+        <div id="dials">
+          <span id="pressure"></span><span id="shaft"></span><span id="coal"></span><span id="fires"></span>
+        </div>
         <nav aria-label="Inspect machinery">
           <button id="engine">Engine</button><button id="boilers">Boilers</button><button id="screw">Screw</button>
         </nav>

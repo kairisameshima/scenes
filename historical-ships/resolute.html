@@ -6,11 +6,12 @@
     <meta name="theme-color" content="#102533" />
     <title>HMS Resolute · Arctic expedition</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/resolute-C2xWZhTd.js"></script>
+    <script type="module" crossorigin src="./assets/resolute-C8w9ev-E.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/fleet-B-PdqttD.js">
-    <link rel="modulepreload" crossorigin href="./assets/deck-grid-guYVmCx_.js">
+    <link rel="modulepreload" crossorigin href="./assets/sailing-dial-Dga10LPG.js">
     <link rel="stylesheet" crossorigin href="./assets/fleet-C_aiERRF.css">
-    <link rel="stylesheet" crossorigin href="./assets/resolute-CkMyxVGn.css">
+    <link rel="stylesheet" crossorigin href="./assets/sailing-dial-CuCR-4en.css">
+    <link rel="stylesheet" crossorigin href="./assets/resolute-CxMh1JC4.css">
   </head>
   <body>
     <main id="scene" aria-label="Three-dimensional ship model"></main>
@@ -151,30 +152,5 @@
     <button id="restore" class="plate" hidden aria-label="Show instruments" title="Show instruments (H)">
       <i data-icon="contract"></i>
     </button>
-    <section id="walkthrough" hidden aria-label="Guided tour of HMS Resolute">
-      <div class="tourTop">
-        <label class="plate">
-          <span id="tourCount"></span>
-          <select id="tourStops" aria-label="Choose a tour stop"></select>
-        </label>
-        <button class="plate" id="exitTour">Exit tour <i data-icon="close"></i></button>
-      </div>
-      <div id="tourPointer" aria-hidden="true"><span id="tourLabel"></span></div>
-      <div class="tourFoot">
-        <div aria-live="polite" aria-atomic="true">
-          <small id="tourDeck"></small>
-          <h2 id="tourTitle"></h2>
-          <p id="tourCaption"></p>
-        </div>
-        <div class="tourTransport">
-          <button id="tourPrevious" aria-label="Previous stop"><i data-icon="back"></i></button>
-          <button id="tourPlayback"></button>
-          <button id="tourNext" aria-label="Next stop"><i data-icon="next"></i></button>
-          <progress id="tourProgress" aria-label="Tour progress"></progress>
-          <span id="tourTime"></span>
-          <button id="tourVoice"></button>
-        </div>
-      </div>
-    </section>
   </body>
 </html>
