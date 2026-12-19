@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#15191c">
   <title>Physarum · Slime mold simulator</title>
-  <script type="module" crossorigin src="./assets/index-CIsCpzpN.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/controls-BRimt6rp.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-B1Q1Kg-w.css">
+  <script type="module" crossorigin src="./assets/index-Bp545ZQ3.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/controls-CjXt13az.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-D7VRP7sg.css">
 </head>
 <body>
   <canvas id="view" aria-label="Slime mold growing in a petri dish"></canvas>
@@ -61,11 +61,17 @@
       </section>
     </div>
   </div>
-  <button id="appearance-button" class="panel" popovertarget="appearance" aria-label="Colors and light" title="Colors and light">
-    <i></i><span>Colors &amp; light</span>
+  <button id="appearance-button" class="panel" popovertarget="appearance" aria-label="Settings" title="Settings">
+    <i></i><span>Settings</span>
     <svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
   </button>
-  <div id="appearance" popover aria-label="Colors and light">
+  <div id="appearance" popover aria-label="Settings">
+      <fieldset id="growth">
+        <legend>Simulation</legend>
+        <label>Oats deplete over 48 h<input id="deplete" type="checkbox" checked></label>
+        <label>Starter fades<input id="fade" type="checkbox" checked></label>
+        <label>Prune idle veins<input id="prune" type="checkbox" checked></label>
+      </fieldset>
       <fieldset>
         <legend>Slime color</legend>
         <div id="slime-color">
